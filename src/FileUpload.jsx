@@ -9,7 +9,6 @@ const FileUpload = () => {
     components:""
   })
 
-  const [outputworkbook,setOutputWorkbook]=useState();
   const handleTopsFile =(e)=>{
     
     const file = e.target.files[0];
@@ -75,12 +74,8 @@ const FileUpload = () => {
         "Filtered_Top_Components"
       );
 
-      setOutputWorkbook(newWorkbooK);
-      downloadFile();
-  }
-
-  const downloadFile =()=>{
-    XLSX.writeFile(outputworkbook, "Output-file.xlsx");
+      XLSX.writeFile(newWorkbooK, "Output-file.xlsx");
+      
   }
 
   return (
